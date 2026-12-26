@@ -33,6 +33,7 @@ export function gemiYap(yel,sus,govde='#4a2a16',tur=3){const P=new Parca(),T=[.8
  for(const x of [-1.6,0,1.6]){const y=x?7.35:7.95;cubuk(P,[x,6.4,7.65],[x,y-.32,8.0],.05,sus,AL);P.ekle(S(.22,.54,6,.15),M(x,y,8.0),'#ffc05a',[.3,0,1.9,0]);P.ekle(new THREE.ConeGeometry(.31,.28,6),M(x,y+.41,8.0),sus,AL);P.ekle(S(.18,.08,6),M(x,y-.31,8.0),sus,AL);for(let i=0;i<6;i++)P.ekle(K(.03,.56,.03),M(x+Math.cos(i*PI/3)*.21,y,8.0+Math.sin(i*PI/3)*.21),W,KO);}
  // güverte: fıçı, sandık, ızgara, dümen
  for(let i=0;i<4;i++)P.ekle(S(.24,.6,10),M(-1.5+i*.55,3.5,2.9-(i%2)*.4),'#5a3a20',KO);P.ekle(K(1.6,.12,1.9),M(0,3.2,-1.6),W,KO);P.ekle(new THREE.TorusGeometry(.42,.05,6,16),M(0,6.0,4.7),sus,AL);
+ const N0=P.g.length; // buradan sonrası direk, yelken, halat (4. adım)
  // direk ve yelkenler: [z, boy, [üst en, alt en, y0, y1, şişme, amblem]]
  const D=tur==3?[[4.7,13.6,[[5.2,6.0,8.2,11.6,.95,0]]],[.6,20.2,[[7.4,8.8,5.8,10.2,1.5,0],[6.4,7.6,10.6,14.9,1.35,1],[4.4,6.0,15.3,18.2,.8,0]]],[-4.9,18.0,[[7.2,8.2,5.9,9.9,1.35,0],[6.0,7.2,10.3,13.9,1.15,0],[4.0,5.6,14.3,16.7,.7,0]]]]
   :tur==2?[[2.4,17.4,[[7.6,8.8,6.0,11.2,1.5,1],[5.6,7.2,11.6,15.6,1.05,0]]],[-4.4,15.4,[[7.0,7.9,5.8,10.0,1.25,0],[5.0,6.6,10.4,13.8,.95,0]]]]:[[.4,17.0,[[8.4,9.4,5.8,13.6,1.9,1]]]];
@@ -44,7 +45,7 @@ export function gemiYap(yel,sus,govde='#4a2a16',tur=3){const P=new Parca(),T=[.8
  const o=D[D.length-1],Ho=o[1],zo=o[0];cubuk(P,[0,4.9,-7.4],[0,8.0,-13.0],.15,W,KO);cubuk(P,[0,Ho-.6,zo],[0,7.9,-12.9],.022,IP,KO);cubuk(P,[0,Ho*.7,zo],[0,6.6,-10.6],.022,IP,KO);for(let i=0;i<D.length-1;i++)cubuk(P,[0,D[i][1]-.5,D[i][0]],[0,D[i+1][1]-.9,D[i+1][0]],.022,IP,KO);cubuk(P,[0,D[0][1]-.5,D[0][0]],[0,7.0,7.6],.022,IP,KO);
  for(const [a,b,c] of [[Ho*.66,-.6,-12.3],[Ho*.52,-.4,-10.4]]){const fl=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,a,zo+b, 0,6.4,zo-1.6, .5,7.6,c],3));fl.computeVertexNormals();P.ekle(fl,null,yel,[0,0,0,8]);}
  const ana=D.reduce((a,b)=>b[1]>a[1]?b:a),b=new THREE.PlaneGeometry(2.8,1.6,16,4);b.translate(1.4,0,0);P.ekle(b,M(0,ana[1]-.85,ana[0]),'#0d0d10',[.9,1,0,9]);
- return P.bitir();}
+ const A=new Parca(),B=new Parca();A.g=P.g.slice(0,N0);B.g=P.g.slice(N0);return [A.bitir(),B.bitir()];}
 // Voronoi kırılması: her üçgen en yakın çekirdeğe bağlanır, parça merkezi köşe verisi olur
 export function kir(g,n=90){const p=g.attributes.position,c=[];const r=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x);};for(let i=0;i<n;i++){const k=Math.floor(r(i)*p.count/3)*3;c.push([p.getX(k),p.getY(k),p.getZ(k),r(i+.5)]);}
  const a=new Float32Array(p.count*4);for(let i=0;i<p.count;i+=3){const x=(p.getX(i)+p.getX(i+1)+p.getX(i+2))/3,y=(p.getY(i)+p.getY(i+1)+p.getY(i+2))/3,z=(p.getZ(i)+p.getZ(i+1)+p.getZ(i+2))/3;let e=0,m=1e9;for(let k=0;k<n;k++){const q=(c[k][0]-x)**2+(c[k][1]-y)**2+(c[k][2]-z)**2;if(q<m){m=q;e=k;}}for(let k=0;k<3;k++)a.set(c[e],(i+k)*4);}
@@ -54,3 +55,11 @@ export function palmiye(){const P=new Parca();let x=0,y=0;for(let i=0;i<7;i++){c
  for(let i=0;i<10;i++){const a=i/10*PI*2+.2,v=[],L=2.7+.5*Math.sin(i*5),N=7;const pt=(k,s)=>{const q=k/N,r=L*q,yy=y+.75*Math.sin(q*2.4)-1.7*q*q,w=.40*Math.sin(Math.min(q*1.15+.12,1)*PI)*s;return [x+Math.cos(a)*r-Math.sin(a)*w,yy-Math.abs(w)*.35,Math.sin(a)*r+Math.cos(a)*w];};
   for(let k=0;k<N;k++)for(const s of [1,-1])v.push(...pt(k,0),...pt(k+1,0),...pt(k+.55,s),...pt(k,0),...pt(k+.55,s),...pt(k,s*.5));const g=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();P.ekle(g,null,['#27481f','#2f5423','#1f3d1c'][i%3],[.8,0,0,5]);}
  return P.bitir();}
+
+// Başlangıçtaki kaba gemi: birkaç kutu ve düz levha. Gövde 3. adımda, yelken 4. adımda yerini gemiYap'a bırakır.
+export function kabaGemi(yel,govde,tur=3){const P=new Parca(),Y=new Parca(),T=[.9,0,0,0],r=govde;
+ const g=new THREE.BoxGeometry(5.2,4.2,11.5),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)<0)p.setX(i,p.getX(i)*.62);g.computeVertexNormals();P.ekle(g,M(0,1.0,1.9),r,T);
+ const b=new THREE.CylinderGeometry(3.0,1.9,4.2,3),q=b.attributes.position;for(let i=0;i<q.count;i++)q.setZ(i,q.getZ(i)*1.25);b.computeVertexNormals();P.ekle(b,M(0,1.0,-5.3,0,Math.PI,0),r,T);
+ P.ekle(K(5.0,2.4,3.4),M(0,4.2,5.9),r,T);for(const x of [-1.2,1.2])P.ekle(K(1.1,1.1,.1),M(x,4.2,7.65),'#ffd21f',T);
+ for(const [z,h,w] of tur==3?[[1.2,16,8.6],[-4.6,13.5,7.2]]:tur==2?[[.8,15,8.4],[-4.6,12.5,6.6]]:[[.4,15,8.8]]){Y.ekle(K(.5,h,.5),M(0,3+h/2-1,z),'#7a4a22',T);Y.ekle(K(w,h*.62,.22),M(0,3+h*.52,z-.5),yel,[0,0,0,8]);}
+ return [P.bitir(),Y.bitir()];}

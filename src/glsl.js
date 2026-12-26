@@ -15,7 +15,7 @@ float dalga(vec2 p,out vec2 g){float h=0.;g=vec2(0.);
 vec3 gok(vec3 d){
  float y=max(d.y,0.);
  vec3 duz=mix(vec3(.55,.78,.90),vec3(.12,.36,.68),smoothstep(0.,.55,y));
- if(f[1]<.5){ duz=mix(vec3(.45,.78,1.),vec3(.20,.55,.95),smoothstep(0.,.6,y)); for(int i=0;i<9;i++){float k=float(i),az=-1.25+k*.31+.08*sin(k*5.),el=.42+.16*sin(k*2.7);vec3 m=normalize(vec3(sin(az),el,-cos(az)));for(int j=0;j<3;j++){vec3 o=normalize(m+vec3((float(j)-1.)*.055,-.012*abs(float(j)-1.),0.));float r=j==1?.052:.036;float a=length(d-o);if(a<r)duz=mix(vec3(.80,.86,.92),vec3(1.),smoothstep(-.8,.5,(d.y-o.y)/r));}} return duz; }
+ if(f[6]<.5){ float ak=f[5]; duz=mix(mix(vec3(.45,.78,1.),vec3(1.,.50,.20),ak),mix(vec3(.20,.55,.95),vec3(.26,.20,.42),ak),smoothstep(0.,.6,y)); if(ak>.5)duz+=vec3(1.,.55,.2)*pow(max(dot(d,gunes),0.),8.)*.5; for(int i=0;i<9;i++){float k=float(i),az=-1.25+k*.31+.08*sin(k*5.),el=.42+.16*sin(k*2.7);vec3 m=normalize(vec3(sin(az),el,-cos(az)));for(int j=0;j<3;j++){vec3 o=normalize(m+vec3((float(j)-1.)*.055,-.012*abs(float(j)-1.),0.));float r=j==1?.052:.036;float a=length(d-o);if(a<r)duz=mix(mix(vec3(.80,.86,.92),vec3(.62,.30,.34),ak),mix(vec3(1.),vec3(1.,.74,.52),ak),smoothstep(-.8,.5,(d.y-o.y)/r));}} return duz; }
  float g=max(dot(d,gunes),0.);
  if(f[5]<.5){ vec3 c=mix(vec3(.50,.73,.90),vec3(.045,.21,.56),smoothstep(-.02,.45,y)); vec2 q=d.xz/(y+.13); float b=fbm(q*.8+vec2(T*.012,0.)),b2=fbm(q*2.3+7.+b*1.5); float m=smoothstep(.50,.70,b*.65+b2*.42);
   return mix(c,mix(vec3(.42,.48,.55),vec3(.92,.94,.95),smoothstep(.35,.7,b2+.1)),m*.9*smoothstep(-.01,.1,d.y)); }

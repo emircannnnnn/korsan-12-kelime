@@ -32,7 +32,7 @@ Sonra tarayıcıda `http://localhost:8012` aç.
 |---|---|
 | `src/glsl.js` | Görüntü kodu. `f[1]`-`f[12]` görüntü özellikleridir; hangi adımda açıldıklarını `src/ana.js` içindeki `ESLE` belirler |
 | `src/ana.js` | Deniz, adalar, yarış, kamera, şimşek, kraken (IK), kare çizimi |
-| `src/gemi.js` | Gemi, palmiye ve ağaç modeli, Voronoi kırılması |
+| `src/gemi.js` | Kaba ve ayrıntılı gemi, palmiye, ağaç, Voronoi kırılması |
 | `src/parca.js` | Parçaları birleştiren yardımcı |
 | `zaman.json` | Kelimelerin videodaki saniyeleri |
 

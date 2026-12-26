@@ -16,13 +16,13 @@ Buoyancy ekle. Her geminin burnunda, kıçında, sağında ve solunda dalga yük
 
 ## 3. PBR Materials
 
-PBR Materials ekle. Düz renkleri gerçek malzemeye çevir. Tahtaya damar, tahta arası ve suya yakın ıslaklık; yelkene leke; adaya kum, ot ve kaya geçişi ver. Normal, roughness ve ambient occlusion hesapla. Su gökyüzünü Fresnel ile yansıtsın.
+PBR Materials ekle. Kutu gibi gövdeleri ayrıntılı gemi gövdesiyle değiştir ve düz renkleri gerçek malzemeye çevir. Yelkenler ve gökyüzü şimdilik aynı kalsın. Tahtaya damar, tahta arası ve suya yakın ıslaklık; yelkene leke; adaya kum, ot ve kaya geçişi ver. Normal, roughness ve ambient occlusion hesapla. Su gökyüzünü Fresnel ile yansıtsın.
 
 Örnek uygulama bu depoda: `src/glsl.js` içinde `f[1]`, `f[2]`, `f[3]`, `f[4]`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
 ## 4. Cloth Simulation
 
-Cloth Simulation ekle. Yelkenleri rüzgâra göre öne şişir, üstünden iki farklı hızda dalga geçir. Kenarlar direğe bağlı kalsın. Bayrak da dalgalansın.
+Cloth Simulation ekle. Düz levha yelkenlerin yerine direk, halat ve kat kat yelken koy. Yelkenleri rüzgâra göre öne şişir, üstünden iki farklı hızda dalga geçir. Kenarlar direğe bağlı kalsın. Bayrak da dalgalansın.
 
 Örnek uygulama bu depoda: `src/glsl.js` içinde `adim<4.`, `src/gemi.js` içinde `yelken`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
