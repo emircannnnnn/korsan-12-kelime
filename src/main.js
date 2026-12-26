@@ -17,7 +17,7 @@ $('kalite').onclick=()=>{k=(k+1)%3;$('kalite').textContent='Kalite: '+KAL[k][0];
 const bas=v=>()=>{once=v;kirli=true;};$('once').onpointerdown=bas(true);$('once').onpointerup=$('once').onpointerleave=bas(false);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')sec(D+1);if(e.key==='ArrowLeft')sec(D-1);});
 let n=0,t0=performance.now();
-function dongu(z){const dt=Math.min((z-son)/1000,.1);son=z;if(calis){t+=dt;if(film){if(t>=48)t=0;}else if(t>BAS()+5)t=BAS();}
+function dongu(z){const dt=Math.min((z-son)/1000,.1);son=z;if(calis){t+=dt;if(film){if(t>=Z.sure)t=0;}else if(t>BAS()+5)t=BAS();}
  if(calis||kirli){window.kare(t,film?{alt:KAL[k][1],cta:false}:{D:once?Math.max(0,D-1):D,alt:KAL[k][1],yazi:false});kirli=false;n++;}
  if(z-t0>1000){$('durum').textContent=`${n} kare/sn · ${String(ekran).replace(/^ANGLE \(|, Direct3D.*$/g,'').slice(0,60)}`;n=0;t0=z;}
  requestAnimationFrame(dongu);}

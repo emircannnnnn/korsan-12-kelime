@@ -10,7 +10,7 @@ Emir Truvax videosundaki sahnenin çalışan hâli. Aynı deniz dümdüz maviyle
 
 Chrome ya da Edge ve ayrı bir ekran kartı önerilir. Yavaşsa kalite düğmesini "hızlı"da bırak.
 
-**Videodaki akışı oynat** düğmesi videodaki 48 saniyeyi aynı kamerayla oynatır. "Kalite: video" seçeneği videodaki kare kalitesini kullanır, bilgisayarı yorabilir.
+**Videodaki akışı oynat** düğmesi videodaki sahneyi aynı kamerayla oynatır. "Kalite: video" seçeneği videodaki kare kalitesini kullanır, bilgisayarı yorabilir.
 
 ## Kendi oyununda kullan
 

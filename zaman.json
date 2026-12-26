@@ -1,2 +1,36 @@
-{"sure":48,"adim":[6.6,11.0,13.2,15.6,17.8,20.2,22.8,25.4,27.6,29.8,33.6,38.6],
- "gelen":2.6,"yazma":3.9,"ara":[[9.0,"Ama gemiler hâlâ düz"],[32.0,"Ama toplar işe yaramıyor"],[36.6,"Kraken tahta gibi duruyor"]],"kiyas":43.0,"cta":45.0}
+{
+ "sure": 63.84,
+ "sureShorts": 60.41,
+ "adim": [
+  8.02,
+  14.37,
+  17.3,
+  21.29,
+  24.45,
+  28.89,
+  32.16,
+  35.15,
+  38.02,
+  40.82,
+  46.33,
+  52.6
+ ],
+ "gelen": 3.27,
+ "yazma": 4.64,
+ "ara": [
+  [
+   11.46,
+   "Ama gemiler hâlâ düz"
+  ],
+  [
+   43.67,
+   "Ama toplar işe yaramıyor"
+  ],
+  [
+   49.52,
+   "Kraken tahta gibi duruyor"
+  ]
+ ],
+ "kiyas": 56.84,
+ "cta": 59.37
+}
