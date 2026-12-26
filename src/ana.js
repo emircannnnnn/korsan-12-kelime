@@ -33,7 +33,7 @@ const simsek=t=>SIM.reduce((a,b)=>a+(t>b?exp(-(t-b)*8)+.7*(t>b+.16?exp(-(t-b-.16
 const TOP=[];for(const [b,y] of [[.25,1],[.95,-1],[1.65,1],[Z.adim[9]+2.5,-1],[Z.adim[9]+3.1,-1],[TK-.12,-1],[45.2,1],[46.6,-1]])for(let i=0;i<4;i++)TOP.push([0,b+i*.07,y,i]);for(const [g,b] of [[1,8.4],[2,13.4],[2,16.2],[3,20.6],[3,23.0],[4,26.4],[4,29.2],[4,31.4],[5,32.8],[5,35.6]])for(let i=0;i<4;i++)TOP.push([g,b+i*.09,g%2?-1:1,i]);
 const SUT=[];TOP.forEach(([g,b,y,i],n)=>{if(g&&i%2==0)SUT.push([b+.55,g%2?-3-rnd(n)*9:3+rnd(n)*9,4+rnd(n+.4)*16]);});
 const RENK=[['#b3151b','#d9a02c','#2a1810',3],['#e6dcc4','#8c6a34','#6b4426',2],['#1d4fb8','#cfd3da','#3d2a1d',3],['#e08a1e','#a5a5ad','#5a3a20',1],['#157a4a','#d9b14a','#5a3a20',3],['#6a2fb0','#d9a02c','#40281a',3]];
-const KOLN=24;let kotuSim,kollar=[],simM=[],orman=[];
+const KOLN=24;let on=[],kotuSim,kollar=[],simM=[],orman=[];
 let R,cv,ctx,hud,W,H,sahne,golS,kamera,isikK,U,arabalar=[],par,parG,yag,kapilar=[],hedef,topla,bl=[],tamS,tamM={},gokMesh,golgeH,kopya;
 const rt=(w,h,o={})=>new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,...o});
 const mat=(v,f,u,x={})=>new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:'precision highp float;'+v,fragmentShader:f,uniforms:u,...x});
@@ -138,7 +138,7 @@ function durumCiz(t,D,alt){ // D: 0..12 kaç kelime açık
   if(D>=6){kamera.layers.set(0);isikK.layers.set(0);golgeTak(true);const jx=U.jx.value,jy=U.jy.value;R.setRenderTarget(golgeH);R.clear();R.render(sahne,isikK);golgeTak(false);}
   kamera.layers.enable(0);kamera.layers.enable(1);U.VP.value.multiplyMatrices(kamera.projectionMatrix,kamera.matrixWorldInverse);U.iVP.value.copy(U.VP.value).invert();
   R.setRenderTarget(hedef);R.clear();R.render(sahne,kamera); U.pay.value=1/alt; cam(tamM.ara,topla); }
- let gi=topla.texture; if(D>=9)for(let i=0;i<5;i++){tamM.blur.uniforms.t.value=gi;tamM.blur.uniforms.px.value.set(1.4/bl[i].width,1.4/bl[i].height);tamM.blur.uniforms.esik.value=i==0?1.0:0;cam(tamM.blur,bl[i]);gi=bl[i].texture;}
+ let gi=topla.texture; if(D>=9)[...on,...bl].forEach((h,i)=>{tamM.blur.uniforms.t.value=gi;tamM.blur.uniforms.px.value.set((i<on.length?.7:1.4)/h.width,(i<on.length?.7:1.4)/h.height);tamM.blur.uniforms.esik.value=i==0?1.0:0;cam(tamM.blur,h);gi=h.texture;});
  // 7. adım yavaş yavaş kararır
  {const q=t-Z.adim[6];tamM.son.uniforms.poz.value=D==7?2.1-.95*sm(1.2,2.7,q):D==8?1.15:1;}
  cam(tamM.son,null); }
@@ -147,7 +147,7 @@ function golgeTak(a){sahne.traverse(o=>{if(!o.isMesh||o.layers.mask!==1)return;i
 window.kur=(w,h)=>{W=w;H=h;cv=document.createElement('canvas');R=new THREE.WebGLRenderer({canvas:cv,antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});R.setPixelRatio(1);R.setSize(W,H,false);R.autoClear=false;R.outputColorSpace=THREE.LinearSRGBColorSpace;R.getContext().getExtension('EXT_color_buffer_float');R.getContext().getExtension('EXT_float_blend');
  hud=document.createElement('canvas');hud.width=W;hud.height=H;document.body.appendChild(hud);ctx=hud.getContext('2d');sahne=new THREE.Scene();kamera=new THREE.PerspectiveCamera(58,W/H,.15,1500);isikK=new THREE.OrthographicCamera(-66,66,66,-66,1,320);
  golgeH=new THREE.WebGLRenderTarget(4096,4096,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});golgeH.depthTexture=new THREE.DepthTexture(4096,4096,THREE.FloatType);
- hedef=rt(W,H,{count:2,depthBuffer:true});hedef.depthTexture=new THREE.DepthTexture(W,H,THREE.FloatType);topla=rt(W,H,{type:THREE.FloatType});for(let i=0;i<5;i++)bl.push(rt(W>>(i+1),H>>(i+1)));
+ hedef=rt(W,H,{count:2,depthBuffer:true});hedef.depthTexture=new THREE.DepthTexture(W,H,THREE.FloatType);topla=rt(W,H,{type:THREE.FloatType});for(let w=W>>1,h=H>>1;w>=720;w>>=1,h>>=1)on.push(rt(w,h));const B=Math.min(W,720);for(let i=0;i<5;i++)bl.push(rt(B>>(i+1),(B*16/9)>>(i+1)));
  const v=x=>({value:x}),dz=n=>v(Array.from({length:n},()=>new V3())); U={f:v(new Array(13).fill(0)),T:v(0),kam:v(new V3()),kamV:v(new V3()),gunes:v(new V3(.36,.27,-1).normalize()),jx:v(0),jy:v(0),golge:v(golgeH.depthTexture),golgeM:v(new THREE.Matrix4()),tabela:v(tabelaDoku()),alt:v(0),gen:v(1),adim:v(0),uPar:v(-1),kol:dz(25),sims:v(0),pat:v(0),patP:v(new V3()),ates:v(0),tohum:v(0),nA:dz(5),nB:dz(5),nC:dz(5),aP:dz(6),aD:dz(6),VP:v(new THREE.Matrix4()),iVP:v(new THREE.Matrix4()),tC:v(hedef.textures[0]),tN:v(hedef.textures[1]),tD:v(hedef.depthTexture),px:v(new THREE.Vector2(1/W,1/H)),pay:v(1)};
  golgeM=mat(G.GOLGE_V,'precision highp float;out vec4 c;void main(){c=vec4(1.);}',{},{side:THREE.DoubleSide});
  golgeMI=golgeM.clone();golgeMI.defines={USE_INSTANCING:1};
@@ -165,8 +165,7 @@ function arayuz(t,cta){ ctx.save();ctx.scale(W/1080,W/1080); const g=ctx.createL
  else if(t>=Z.cta){const q=gir(Z.cta);yaz('Yorumlara',X+q.dx,270,72,{al:q.al});const w=yaz('KORSAN',X,412,150,{r:SARI,al:sm(.3,.5,t-Z.cta)});yaz('yaz',X+w+20,412,72,{al:sm(.3,.5,t-Z.cta)});yaz('12 komut mesajından gelsin',X,486,48,{k:600,al:sm(.6,.8,t-Z.cta)});}
  else if(ara){const q=gir(ara[0]);yaz(ara[1],X+q.dx,300,80,{al:q.al,en:900});}
  else {const q=gir(A[ek-1]);const w=yaz(String(ek),X,206,64,{r:SARI});yaz('/12',X+w+4,206,40,{});yaz(KEL[ek-1][0],X+q.dx,300,80,{al:q.al,en:920});yaz(KEL[ek-1][1],X+q.dx,364,48,{al:sm(.12,.32,t-A[ek-1]),k:600});}
- const sr=sira(t),sg=GEC.map(g=>g-.25).filter(g=>g<=t).pop(),pt=sg===undefined?1:1+.28*exp(-(t-sg)*6);yaz(sr+'.',X,1440,130*pt,{r:sr==1?SARI:'#fff'});
- ctx.restore(); }
+ ctx.save();ctx.globalAlpha=.58;ctx.font='600 36px Bahnschrift, "Arial Narrow"';ctx.textAlign='left';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=8;ctx.fillStyle='#fff';ctx.fillText('@emirtruvax',66,1440);ctx.restore(); ctx.restore(); }
 const GEC0=.5; // önce kelime görünür, yarım saniye sonra çizgi geçer
 const durum=t=>t<Z.gelen?12:Z.adim.filter(a=>t>=a+GEC0).length;
 function cizgi(x){const g=ctx.createLinearGradient(x-26,0,x+26,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(x-26,0,52,H);ctx.fillStyle='#fff';ctx.fillRect(x-2,0,4,H);}
