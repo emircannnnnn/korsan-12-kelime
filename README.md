@@ -1,6 +1,6 @@
 # 12 kelimeyle korsan oyunu
 
-Emir Truvax videosundaki sahnenin çalışan hâli. Aynı deniz dümdüz maviyle başlıyor, 12 grafik terimiyle gece fırtınasına dönüşüyor.
+Emir Truvax videosundaki sahnenin çalışan hâli. Aynı deniz dümdüz maviyle başlıyor, 12 oyun terimiyle gece fırtınasına, parçalanan gemilere ve krakene dönüşüyor.
 
 ## Çalıştır
 
@@ -30,10 +30,12 @@ Sonra tarayıcıda `http://localhost:8012` aç.
 
 | Dosya | Ne yapar |
 |---|---|
-| `src/glsl.js` | 12 adımın görüntü kodu. `f[3]` 3. kelimenin açık olup olmadığını söyler |
-| `src/ana.js` | Deniz, adalar, yarış, kamera, kare çizimi |
-| `src/gemi.js` | Korsan gemisi ve palmiye modeli |
+| `src/glsl.js` | Görüntü kodu. `f[1]`-`f[12]` görüntü özellikleridir; hangi adımda açıldıklarını `src/ana.js` içindeki `ESLE` belirler |
+| `src/ana.js` | Deniz, adalar, yarış, kamera, şimşek, kraken (IK), kare çizimi |
+| `src/gemi.js` | Gemi, palmiye ve ağaç modeli, Voronoi kırılması |
 | `src/parca.js` | Parçaları birleştiren yardımcı |
 | `zaman.json` | Kelimelerin videodaki saniyeleri |
 
 Hazır model ya da görsel kullanılmadı, her şey kodla çiziliyor. Çizim kütüphanesi: [three.js](https://threejs.org) (MIT).
+
+Not: 4. adımdaki yelken hareketi gölgeleyicide hesaplanan rüzgâr dalgasıdır, fizik motoruyla çözülen kumaş değildir.

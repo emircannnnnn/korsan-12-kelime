@@ -1,75 +1,75 @@
 # 12 komut
 
-Komutlar bu depodaki `src/glsl.js` ve `src/ana.js` dosyalarına göre yazıldı. Her birini yapay zekana sırayla ver.
+Komutlar bu depodaki koda göre yazıldı. Her birini yapay zekana sırayla ver.
 
-## 1. Procedural Noise
+## 1. Gerstner Waves
 
-Procedural Noise ekle. Denizi düz mavi bırakma. fbm noise ile koyu ve açık turkuaz su, dalga tepesinde ve geminin arkasında köpük üret. Tahtaya damar, yelkene leke, adaya kum-ot-kaya geçişi, gökyüzüne bulut ekle. Işık düz gündüz ışığı kalsın.
+Gerstner Waves ekle. Denizi düz mavi bir yüzey olmaktan çıkar. Farklı yön ve boyda 5 Gerstner dalgasını topla; su yükselirken tepeye doğru yana da kaysın. Derin yer koyu, tepe açık mavi olsun.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[1]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/glsl.js` içinde `DD(` satırları, `src/ana.js` içinde `DAL` ve `GEN`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 2. Normal Mapping
+## 2. Buoyancy
 
-Normal Mapping ekle. Su yüzeyine üç ölçekli noise yüksekliğinden normal hesapla ve büyük dalgaları belirginleştir (genlik 0.35'ten 1.15'e). Tahta aralarına ve yelken kırışıklarına da aynı yöntemle normal ver. Uzakta etkiyi azalt.
+Buoyancy ekle. Her geminin burnunda, kıçında, sağında ve solunda dalga yüksekliğini ölç. Gemiyi bu dört noktaya göre yükselt, öne arkaya ve yana yatır. Arkasında köpük izi bırak.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[2]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/ana.js` içinde `yerlestir`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 3. Roughness Map
+## 3. PBR Materials
 
-Roughness Map ekle. Suyun roughness değerini 0.13, köpüğün 0.7 yap; su gökyüzünü Fresnel ile yansıtsın. Teknenin suya yakın tahtaları ıslak (0.24), üst tahtalar mat (0.78) olsun. Yelken ve kaya mat kalsın.
+PBR Materials ekle. Düz renkleri gerçek malzemeye çevir. Tahtaya damar, tahta arası ve suya yakın ıslaklık; yelkene leke; adaya kum, ot ve kaya geçişi ver. Normal, roughness ve ambient occlusion hesapla. Su gökyüzünü Fresnel ile yansıtsın.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[3]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/glsl.js` içinde `f[1]`, `f[2]`, `f[3]`, `f[4]`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 4. Ambient Occlusion
+## 4. Cloth Simulation
 
-Ambient Occlusion ekle. Derinlik ve normalden 14 örnekli ekran uzayı AO hesapla, yarıçap 0.25-3.6 metre. Gövdenin suya değdiği yer, güverte, yelken araları ve kaya dipleri koyulaşsın.
+Cloth Simulation ekle. Yelkenleri rüzgâra göre öne şişir, üstünden iki farklı hızda dalga geçir. Kenarlar direğe bağlı kalsın. Bayrak da dalgalansın.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[4]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/glsl.js` içinde `adim<4.`, `src/gemi.js` içinde `yelken`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 5. Soft Shadows
+## 5. GPU Instancing
 
-Soft Shadows ekle. Güneşi ufka indir, rengini turuncu yap. 4096 gölge haritası ekle; gölge nesneye yakınken keskin, uzaklaştıkça yumuşak olsun (PCSS, 16 örnek). Gemilerin gölgesi suya düşsün, yelkenin arkasından ışık sızsın.
+GPU Instancing ekle. Tek bir palmiye ve tek bir ağaç modelini InstancedMesh ile binlerce kez çiz. Kumsala palmiye, yukarıya sık ağaç koy. Boy ve yönleri rastgele olsun.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[5]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/ana.js` içinde `dag2`, `src/gemi.js` içinde `palmiye` ve `agac`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 6. Rain Particles
+## 6. Soft Shadows
 
-Rain Particles ekle. Havayı gece fırtınasına çevir: koyu gökyüzü, dolunay, arada şimşek, dalga genliği 1.75. Kamerayı takip eden 34x26x60 metrelik kutuda 7000 instanced yağmur çizgisi yağdır, suya damla halkaları ekle.
+Soft Shadows ekle. Güneşi ufka indir ve turuncu yap. 4096 gölge haritası ekle; gölge nesneye yakınken keskin, uzaklaştıkça yumuşak olsun (PCSS). Işık yelkenin arkasından sızsın.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[6]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/glsl.js` içinde `f[5]` ve `golgeOku`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 7. Screen Space Reflection
+## 7. Volumetric Clouds
 
-Screen Space Reflection ekle. Suda yansıma ışınını derinlik üzerinde 40 adım yürüt. Kıç pencereleri, fenerler ve yelkenler suya yansısın. Yansıma gücü 0.42 + 0.58 * Fresnel olsun.
+Volumetric Clouds ekle. Gökyüzüne 52-118 metre arasında bir bulut tabakası koy ve içinde 22 adımlı ışın yürüt. Hava geceye dönsün, dalgalar büyüsün, suyun üstüne sis çöksün. Gemilere soğuk kenar ışığı ver, sonda ACES ton eşlemesi uygula.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[7]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/glsl.js` içinde `bulut`, `f[6]`, `f[9]`, `f[10]`, `f[12]`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 8. Motion Blur
+## 8. GPU Particles
 
-Motion Blur ekle. Her kareyi 1.3 kare süren pozlama içinde 8-12 alt kareden topla. Yağmur ve su aksın, takip edilen gemi net kalsın.
+GPU Particles ekle. Kamerayı takip eden kutuda 7000 yağmur çizgisini ekran kartında hareket ettir. Suya damla halkaları ekle. Her kareyi 8-12 alt kareden toplayıp hareket bulanıklığı ver.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[8]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/glsl.js` içinde `YAG_V`, `src/ana.js` içinde `yag` ve `kapak`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 9. Fresnel Rim Light
+## 9. Emissive Bloom
 
-Fresnel Rim Light ekle. Gemilere (1 - N.V) üssü 2.3 ile soğuk mavi kenar ışığı ekle. Rengini aydan ve en yakın fenerden al. Suya, adalara ve kayalara uygulama.
+Emissive Bloom ekle. Fener ve pencereleri 1'in üstünde HDR parlaklıkla yak, çevrelerine ışık versinler. Parlak yerleri 5 kademeli bloom ile yay. Suda ekran uzayı yansıması açıp ışıkları suya düşür.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[9]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/glsl.js` içinde `f[11]`, `f[7]`, `BLUR_F`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 10. Volumetric Fog
+## 10. Fractal Lightning
 
-Volumetric Fog ekle. Kameradan 130 metreye kadar 18 adımlı ışın yürüt. Yoğunluk noise ile değişsin, suya yakın artsın. Gemi fenerlerinin ve renkli fenerlerin çevresinde ışık halesi oluşsun.
+Fractal Lightning ekle. Şimşeği kısa kırık parçalardan kur, rastgele yerlerde daha ince dallara ayır. Yarım saniyeden kısa görünsün, titresin; çaktığında bulutu ve denizi aydınlatsın.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[10]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/ana.js` içinde `SIM`, `dal`, `simsek`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 11. Emissive Bloom
+## 11. Voronoi Fracture
 
-Emissive Bloom ekle. Fener, pencere ve top ateşini 1'in üstünde HDR parlaklığa çıkar, çevrelerine verdikleri ışığı artır. 1.0 eşiğinin üstünü 5 kademeli bloom ile yay.
+Voronoi Fracture ekle. Rakip geminin üzerinde 110 rastgele çekirdek seç, her üçgeni en yakın çekirdeğe bağla. Top isabet edince parçalar dönerek savrulsun, suya düşüp yüzsün ve batsın. Ateş ve duman ekle.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[11]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/gemi.js` içinde `kir`, `src/glsl.js` içinde `uPar`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
 
-## 12. ACES Filmic Tone Mapping
+## 12. Inverse Kinematics
 
-ACES Filmic Tone Mapping ekle. Görüntüyü en sona kadar HDR tut. Sonda pozlamayı 1.55 yapıp ACES uygula, hafif kontrast, %18 doygunluk ve köşe karartması ekle.
+Inverse Kinematics ekle. Kraken kolunu 24 eklemli zincir yap ve FABRIK ile çöz: dibi denizde sabit, ucu hedefe uzansın. Kol gemiyi sarsın ve sudan kaldırsın. Diğer kollar kıvrılıp sallansın.
 
-Örnek uygulama bu depoda: `src/glsl.js` içinde `f[12]`, `src/ana.js` içinde `D` karşılaştırmaları. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
+Örnek uygulama bu depoda: `src/ana.js` içinde `kolCoz`, `src/glsl.js` içinde `kol[`. Sayıları oradan aynen al, bu adım dışında hiçbir şeyi değiştirme.
