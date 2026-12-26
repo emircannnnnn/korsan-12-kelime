@@ -140,7 +140,7 @@ function arayuz(t,cta){ ctx.save();ctx.scale(W/1080,W/1080); const g=ctx.createL
  else if(ara){const q=gir(ara[0]);yaz(ara[1],X+q.dx,300,80,{al:q.al,en:900});}
  else {const q=gir(A[ek-1]);const w=yaz(String(ek),X,206,64,{r:SARI});yaz('/12',X+w+4,206,40,{});yaz(KEL[ek-1][0],X+q.dx,300,80,{al:q.al,en:920});yaz(KEL[ek-1][1],X+q.dx,364,48,{al:sm(.12,.32,t-A[ek-1]),k:600});}
  const sr=sira(t),sg=GEC.map(g=>g-.25).filter(g=>g<=t).pop(),pt=sg===undefined?1:1+.28*exp(-(t-sg)*6);yaz(sr+'.',X,1440,130*pt,{r:sr==1?SARI:'#fff'});
- const kh=String(Math.round(hiz(floor(t*4)/4)*.82+.5*sin(floor(t*4)*3.3)));yaz('knot',930,1440,40,{a:'right',k:600});yaz(kh,842,1440,68,{a:'right'}); ctx.restore(); }
+ ctx.restore(); }
 const durum=t=>t<Z.gelen?12:Z.adim.filter(a=>t>=a).length;
 function cizgi(x){const g=ctx.createLinearGradient(x-26,0,x+26,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(x-26,0,52,H);ctx.fillStyle='#fff';ctx.fillRect(x-2,0,4,H);}
 window.kare=(t,o={})=>{const alt=o.alt||8,cta=o.cta!==false; let D=o.D??durum(t),D2=-1,x=0; if(o.D===undefined){const g=.95;const s=[Z.gelen,...Z.adim].filter(a=>t>=a&&t<a+g).pop();if(s!==undefined){D2=s==Z.gelen?12:D-1;x=min((t-s)/g,1);}
